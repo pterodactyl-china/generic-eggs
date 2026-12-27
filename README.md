@@ -1,61 +1,61 @@
-# Generic Language
+# 通用语言
 
 ### [C#](c%23)
 
 [C#](https://learn.microsoft.com/en-us/dotnet/csharp//)
-A generic C# language egg running with dotnet
+一种与 dotnet 一起运行的通用 C# 语言预设
 
 ### [Elixir](elixir)
 
 [elixir](https://elixir-lang.org/)
-A generic Elixir language egg
+一种通用的Elixir语言预设
 
 ### [Dart](dart)
 
 [dart](https://dart.dev/)
-A generic Dart language egg
+一种通用的Dart语言预设
 
 ### [Deno](deno)
 
 [deno](https://deno.land/)
-A generic Deno language egg
+一种通用的Deno语言预设
 
 ### [Golang](golang)
 
 [golang](https://go.dev/)
-A generic Go language egg
+通用的 Go 语言预设
 
 ### [Java](java)
 
 [java](https://www.java.com/en/)
-A generic Java (and Kotlin) language egg
+一种通用的Java（和Kotlin）语言预设
 
 ### [Lua](lua)
 
 [lua](https://www.lua.org/)
-A generic Lua (Luvit) language egg
+一种通用的 Lua(Luvit)语言预设
 
 ### [Node JS](nodejs)
 
 [nodejs](https://nodejs.org)
-A generic Node.JS egg
+一个通用 Node.js 预设
 
 ### [Bun](bun)
 
 [bun](https://bun.sh)
-A generic Bun egg
+一个通用 Bun 预设
 
 ### [nodemon](nodemon)
 
 [nodemon](https://nodemon.io/)
-A nodemon JavaScript and TypeScript language egg for running and automatically restarting the node application when file changes in the directory are detected
+nodemon JavaScript 和 TypeScript 语言预设，用于在检测到目录文件变更时运行并自动重启 Node 应用程序
 
 ### [Python](python)
 
 [python](https://www.python.org/)
-A generic Python language egg
+一种通用的Python语言预设
 
 ### [Rust](rust)
 
 [rust](https://www.rust-lang.org/)
-A generic Rust language egg
+一种通用的Rust语言预设

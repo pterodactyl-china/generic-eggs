@@ -1,0 +1,97 @@
+# Pull newly added presets from upstream pterodactyl/generic-eggs, localize and
+# mirror them with the eggs-website scripts, then push with WEB_PAT so
+# websync.yml dispatches eggs-sync and the website redeploys.
+# Existing Chinese translations are never overwritten: only paths missing from
+# this fork are copied.
+name: Sync new presets from upstream
+
+on:
+  schedule:
+    - cron: '57 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.WEB_PAT || github.token }}
+
+      - name: Fetch upstream
+        run: |
+          echo '.tools/' >> .git/info/exclude
+          git remote add upstream https://github.com/pterodactyl/${{ github.event.repository.name }}.git
+          git fetch upstream main --depth=1
+
+      - name: Copy only new upstream files
+        id: copy
+        run: |
+          added=0
+          # -z emits raw NUL-separated paths so Chinese filenames are not quoted/escaped.
+          while IFS= read -r -d '' path; do
+            [ -n "$path" ] || continue
+            case "$path" in
+              .github/*|README.md|LICENSE*) continue ;;
+            esac
+            [ -e "$path" ] && continue
+            mkdir -p "$(dirname "$path")"
+            git checkout "upstream/main" -- "$path"
+            added=$((added + 1))
+            echo "added: $path"
+          done < <(git diff --name-only -z --diff-filter=A HEAD upstream/main)
+          echo "added=$added" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout eggs-website tooling
+        if: steps.copy.outputs.added != '0'
+        uses: actions/checkout@v4
+        with:
+          repository: pterodactyl-china/eggs-website
+          path: .tools/eggs-website
+          token: ${{ secrets.WEB_PAT || github.token }}
+
+      - name: Checkout yolks catalogs
+        if: steps.copy.outputs.added != '0'
+        uses: actions/checkout@v4
+        with:
+          repository: pterodactyl-china/yolks
+          path: .tools/catalogs/yolks
+          token: ${{ secrets.WEB_PAT || github.token }}
+
+      - name: Checkout pterodactyl-yolks catalog
+        if: steps.copy.outputs.added != '0'
+        uses: actions/checkout@v4
+        with:
+          repository: vlssu/pterodactyl-yolks
+          path: .tools/catalogs/ptero-yolks
+          token: ${{ secrets.WEB_PAT || github.token }}
+
+      - name: Localize and switch mirrors on new files
+        if: steps.copy.outputs.added != '0'
+        env:
+          EGGS_DIR: ${{ github.workspace }}
+          EGGS_ROOT: ${{ github.workspace }}/.tools/catalogs
+        run: |
+          node .tools/eggs-website/scripts/localize-eggs.mjs
+          node .tools/eggs-website/scripts/localize-readmes.mjs
+          node .tools/eggs-website/scripts/switch-docker-mirrors.mjs
+          node .tools/eggs-website/scripts/inject-github-mirror.mjs
+
+      - name: Commit and push
+        if: steps.copy.outputs.added != '0'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: sync new presets from upstream"
+          git push origin HEAD:main

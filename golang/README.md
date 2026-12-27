@@ -1,20 +1,20 @@
-# Go Language Generic
+# Go 语言通用
 
-This egg is designed to run any generic Go application, allowing users to pull their own Go source code from a Github repository.
+这个预设设计用于运行任何通用的 Go 应用，允许用户从 GitHub 仓库中提取自己的 Go 源代码。
 
-The startup configs and commands may need changing to actually function properly.
+启动配置和命令可能需要修改才能正常工作。
 
-Users cannot upload their own code as this is built to build the resulting bot.
+用户无法上传自己的代码，因为这是为构建最终机器人而构建的。
 
-`GO_PACKAGE` is the variable for the Go repo i.e. `github.com/aurieh/ddg-ng`
-`EXECUTABLE` is the variable for the executable that is built i.e. `ddg-ng`
+`GO_PACKAGE` 是 Go 仓库的变量，即 `github.com/aurieh/ddg-ng`
+`EXECUTABLE` 是构建的可执行文件变量，即 `ddg-ng`
 
-## Configuration
+## 配置
 
-The server will be stuck as `starting` until the egg Start Configuration is modified. You have to edit the text to match something your bot will print for Pterodactyl panel to detect it as running.
+服务器将卡在 `starting` 状态，直到修改预设启动配置。你必须编辑文本，使其匹配机器人在Pterodactyl面板上打印的内容，以便检测到它正在运行。
 ![image](https://user-images.githubusercontent.com/10975908/126516861-c5cb4630-9f25-405c-8199-97bf5ec15a7f.png)
 
-You can use arrays to have multiple different values when different bots are being used
+当不同机器人被使用时，你可以使用数组设置多个不同值
 
 ```json
 {

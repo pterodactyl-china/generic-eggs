@@ -5,19 +5,20 @@
         "update_url": null
     },
     "exported_at": "2025-05-03T00:23:00+00:00",
-    "name": "python generic",
+    "name": "Python 语言环境",
+    "name_en": "python generic",
     "author": "parker@parkervcp.com",
-    "description": "A Generic Python Egg for Pterodactyl\r\n\r\nTested with: https:\/\/github.com\/Ispira\/pixel-bot",
+    "description": "Pterodactyl 通用 Python 预设，已使用 https:\/\/github.com\/Ispira\/pixel-bot 测试。",
     "features": null,
     "docker_images": {
-        "Python 3.13": "ghcr.io\/pterodactyl\/yolks:python_3.13",
-        "Python 3.12": "ghcr.io\/pterodactyl\/yolks:python_3.12",
-        "Python 3.11": "ghcr.io\/pterodactyl\/yolks:python_3.11_debian",
-        "Python 3.10": "ghcr.io\/pterodactyl\/yolks:python_3.10_debian",
-        "Python 3.9": "ghcr.io\/pterodactyl\/yolks:python_3.9_debian",
-        "Python 3.8": "ghcr.io\/pterodactyl\/yolks:python_3.8_debian",
-        "Python 3.7": "ghcr.io\/pterodactyl\/yolks:python_3.7_debian",
-        "Python 2.7": "ghcr.io\/pterodactyl\/yolks:python_2.7"
+        "Python 3.13": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:python_3.13",
+        "Python 3.12": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:python_3.12",
+        "Python 3.11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:python_3.11",
+        "Python 3.10": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:python_3.10",
+        "Python 3.9": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:python_3.9",
+        "Python 3.8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:python_3.8",
+        "Python 3.7": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:python_3.7",
+        "Python 2.7": "ghcr.nju.edu.cn\/pterodactyl\/yolks:python_2.7"
     },
     "file_denylist": [],
     "startup": "if [[ -d .git ]] && [[ \"{{AUTO_UPDATE}}\" == \"1\" ]]; then git pull; fi; if [[ ! -z \"{{PY_PACKAGES}}\" ]]; then pip install -U --prefix .local {{PY_PACKAGES}}; fi; if [[ -f \/home\/container\/${REQUIREMENTS_FILE} ]]; then pip install -U --prefix .local -r ${REQUIREMENTS_FILE}; fi; \/usr\/local\/bin\/python \/home\/container\/{{PY_FILE}}",
@@ -36,8 +37,8 @@
     },
     "variables": [
         {
-            "name": "Git Repo Address",
-            "description": "Git repo to clone\r\n\r\nI.E. https:\/\/github.com\/parkervcp\/repo_name",
+            "name": "Git 仓库地址",
+            "description": "Git 仓库以克隆\r\n\r\n也就是说，https:\/\/github.com\/parkervcp\/repo_name",
             "env_variable": "GIT_ADDRESS",
             "default_value": "",
             "user_viewable": true,
@@ -46,8 +47,8 @@
             "field_type": "text"
         },
         {
-            "name": "Git Branch",
-            "description": "What branch to pull from github.\r\n\r\nDefault is blank to pull the repo default branch",
+            "name": "吉特分支",
+            "description": "从GitHub里拉哪个分支？\r\n\r\n默认为空以拉取仓库默认分支",
             "env_variable": "BRANCH",
             "default_value": "",
             "user_viewable": true,
@@ -56,8 +57,8 @@
             "field_type": "text"
         },
         {
-            "name": "User Uploaded Files",
-            "description": "Skip all the install stuff if you are letting a user upload files.\r\n\r\n0 = false (default)\r\n1 = true",
+            "name": "用户上传文件",
+            "description": "如果你允许用户上传文件，就跳过所有安装程序。\r\n\r\n0 = 假（默认）\r\n1 = 真",
             "env_variable": "USER_UPLOAD",
             "default_value": "0",
             "user_viewable": true,
@@ -66,8 +67,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update",
-            "description": "Pull the latest files on startup when using a GitHub repo.",
+            "name": "自动更新",
+            "description": "使用 GitHub 仓库时，启动时拉取最新文件。",
             "env_variable": "AUTO_UPDATE",
             "default_value": "0",
             "user_viewable": true,
@@ -76,8 +77,8 @@
             "field_type": "text"
         },
         {
-            "name": "App py file",
-            "description": "The file that starts the App.",
+            "name": "App py 文件",
+            "description": "启动应用的文件。",
             "env_variable": "PY_FILE",
             "default_value": "app.py",
             "user_viewable": true,
@@ -86,8 +87,8 @@
             "field_type": "text"
         },
         {
-            "name": "Additional Python packages",
-            "description": "Install additional python packages.\r\n\r\nUse spaces to separate",
+            "name": "额外的 Python 软件包",
+            "description": "安装额外的 Python 软件包。\r\n\r\n使用空格分隔",
             "env_variable": "PY_PACKAGES",
             "default_value": "",
             "user_viewable": true,
@@ -96,8 +97,8 @@
             "field_type": "text"
         },
         {
-            "name": "Git Username",
-            "description": "Username to auth with git.",
+            "name": "Git 用户名",
+            "description": "用 git 进行用户名认证。",
             "env_variable": "USERNAME",
             "default_value": "",
             "user_viewable": true,
@@ -106,8 +107,8 @@
             "field_type": "text"
         },
         {
-            "name": "Git Access Token",
-            "description": "Password to use with git.\r\n\r\nIt's best practice to use a Personal Access Token.\r\nhttps:\/\/github.com\/settings\/tokens\r\nhttps:\/\/gitlab.com\/-\/profile\/personal_access_tokens",
+            "name": "Git 访问令牌",
+            "description": "用于 git 的密码。\r\n\r\n使用个人访问令牌是最佳实践。\r\nhttps:\/\/github.com\/settings\/tokens\r\nhttps:\/\/gitlab.com\/-\/profile\/personal_access_tokens",
             "env_variable": "ACCESS_TOKEN",
             "default_value": "",
             "user_viewable": true,
@@ -116,8 +117,8 @@
             "field_type": "text"
         },
         {
-            "name": "Requirements file",
-            "description": "if there are other requirements files to choose from.",
+            "name": "需求文件",
+            "description": "如果还有其他需求文件可供选择。",
             "env_variable": "REQUIREMENTS_FILE",
             "default_value": "requirements.txt",
             "user_viewable": true,

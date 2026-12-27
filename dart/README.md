@@ -1,17 +1,17 @@
-# Dart Language Generic
+# Dart 语言通用
 
-This egg is designed to run any generic Dart application, allowing users to pull their own Dart source code from a Github repository.
+该预设设计用于运行任何通用 Dart 应用程序，允许用户从 GitHub 仓库中提取自己的 Dart 源代码。
 
-There is an option to allow a user to upload their own files to run a bot.
+有一个选项允许用户上传自己的文件来运行机器人。
 
-The startup configs and commands may need changing to actually function properly.
+启动配置和命令可能需要修改才能正常工作。
 
-## Configuration
+## 配置
 
-The server will be stuck as `starting` until the egg Start Configuration is modified. You have to edit the text to match something your bot will print for Pterodactyl panel to detect it as running.
+服务器将卡在 `starting` 状态，直到修改预设启动配置。你必须编辑文本，使其匹配机器人在Pterodactyl面板上打印的内容，以便检测到它正在运行。
 ![image](https://user-images.githubusercontent.com/10975908/126516861-c5cb4630-9f25-405c-8199-97bf5ec15a7f.png)
 
-You can use arrays to have multiple different values when different bots are being used
+当不同机器人被使用时，你可以使用数组设置多个不同值
 
 ```json
 {

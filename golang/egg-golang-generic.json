@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2022-07-25T14:20:37-04:00",
-    "name": "golang generic",
+    "name": "Go 语言环境",
+    "name_en": "golang generic",
     "author": "parker@parkervcp.com",
-    "description": "A generic golang egg that compiles the application and saves an executable\r\n\r\nMeant to be customized before it is used.",
+    "description": "Go 语言通用预设，会编译应用并保存为可执行文件，使用前请根据项目自定义。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/${EXECUTABLE}",
@@ -29,8 +30,8 @@
     },
     "variables": [
         {
-            "name": "Go Package",
-            "description": "Go package to get and build",
+            "name": "Go 套餐",
+            "description": "去打包获取并建造",
             "env_variable": "GO_PACKAGE",
             "default_value": "",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Executable",
-            "description": "This is the executable from the build.",
+            "name": "可执行文件",
+            "description": "这是构建中的可执行文件。",
             "env_variable": "EXECUTABLE",
             "default_value": "",
             "user_viewable": true,

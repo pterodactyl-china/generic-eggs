@@ -1,21 +1,21 @@
-# Nodemon (JavaScript & TypeScript)
+# Nodemon （JavaScript 和 TypeScript）
 
-Tired of manually restarting your bot? Nodemon will do it by itself.
+厌倦了手动重启机器人？Nodemon 会自己做到。
 
-Nodemon is a tool that helps develop node.js based applications by automatically restarting the node application when file changes in the directory are detected. Nodemon does not require any additional changes to your code or method of development.
+Nodemon 是一个工具，通过检测到目录中文件发生更改时自动重启 Node 应用程序，帮助开发基于 Node.js 的应用程序。Nodemon 不需要对您的代码或开发方法进行任何额外更改。
 
-This egg is designed to run any generic Javascript application, allowing users to pull their own JavaScript or TypeScript source code from a Github repository.
+此预设设计用于运行任何通用 JavaScript 应用程序，允许用户从 GitHub 仓库中提取自己的 JavaScript 或 TypeScript 源代码。
 
-There is an option to allow a user to upload their own files to run a bot.
+有一个选项允许用户上传自己的文件来运行机器人。
 
-The startup configs and commands may need changing to actually function properly.
+启动配置和命令可能需要修改才能正常工作。
 
-## Configuration
+## 配置
 
-The server will be stuck as `starting` until the egg Start Configuration is modified. You have to edit the text to match something your bot will print for Pterodactyl panel to detect it as running.
+服务器将卡在 `starting` 状态，直到修改预设启动配置。你必须编辑文本，使其匹配机器人在Pterodactyl面板上打印的内容，以便检测到它正在运行。
 ![image](https://user-images.githubusercontent.com/10975908/126516861-c5cb4630-9f25-405c-8199-97bf5ec15a7f.png)
 
-You can use arrays to have multiple different values when different bots are being used
+当不同机器人被使用时，你可以使用数组设置多个不同值
 
 ```json
 {

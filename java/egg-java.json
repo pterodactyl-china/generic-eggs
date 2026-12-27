@@ -5,17 +5,18 @@
         "update_url": null
     },
     "exported_at": "2024-05-13T17:14:01+01:00",
-    "name": "Generic Java",
+    "name": "Java 语言环境",
+    "name_en": "Generic Java",
     "author": "sneaky@sneakyhub.com",
-    "description": "Creates a container that runs java.",
+    "description": "创建运行 Java 程序的容器。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:java_8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "ghcr.io\/pterodactyl\/yolks:java_11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "ghcr.io\/pterodactyl\/yolks:java_16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "ghcr.io\/pterodactyl\/yolks:java_17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "ghcr.io\/pterodactyl\/yolks:java_19": "ghcr.io\/pterodactyl\/yolks:java_19",
-        "ghcr.io\/pterodactyl\/yolks:java_21": "ghcr.io\/pterodactyl\/yolks:java_21"
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_19": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_19",
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21"
     },
     "file_denylist": [],
     "startup": "java -Dterminal.jline=false -Dterminal.ansi=true -jar {{JARFILE}}",
@@ -28,13 +29,13 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# Java Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\nPROJECT=java\r\n\r\napt update\r\napt install -y curl jq\r\n\r\ncd \/mnt\/server",
-            "container": "ghcr.io\/pterodactyl\/yolks:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "JAR FILE",
+            "name": "JAR 文件",
             "description": "",
             "env_variable": "JARFILE",
             "default_value": "sneakyhub.jar",

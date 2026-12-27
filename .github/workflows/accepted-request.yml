@@ -24,7 +24,7 @@ jobs:
             
             This means:
             - We’ve determined that a suitable egg for this would be welcomed in the repository once it’s developed and submitted.
-            - This request will be listed on [pterodactyleggs.com](https://pterodactyleggs.com), allowing users to follow any progress.
+            - You can browse the published egg library at [eggs.pterodactyl.top](https://eggs.pterodactyl.top/).
             
             However, please note that this does **not** mean:
             - Work has already begun on developing an egg for this.

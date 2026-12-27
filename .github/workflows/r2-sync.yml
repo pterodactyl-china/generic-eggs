@@ -1,8 +1,10 @@
 name: Sync to Cloudflare R2
 
+# Automatic push sync is disabled: websync.yml is the only push trigger, so
+# every push produces one website rebuild without redundant R2 runs.
+# Enable manually only if the R2 mirror is needed and MIRROR_R2_* / CF_ACCOUNT_ID
+# are configured for this organization.
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
