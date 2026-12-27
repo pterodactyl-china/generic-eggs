@@ -1,4 +1,4 @@
-# Elixir 语言通用
+# Elixir 语言环境
 
 该预设设计用于运行任何通用 Elixir 应用程序，允许用户从 Git 仓库中提取自己的 Elixir 源代码。
 

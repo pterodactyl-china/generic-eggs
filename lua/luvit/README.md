@@ -1,4 +1,4 @@
-# Lua (Luvit) 语言通用
+# Lua (Luvit) 语言环境
 
 这个预设的设计目的是允许用户从 repo 中提取自己的 Lua 源代码，并用 Luvit 运行。
 

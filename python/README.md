@@ -1,4 +1,4 @@
-# Python 语言通用
+# Python 语言环境
 
 该预设设计用于运行任何通用 Python 应用程序，允许用户从 GitHub 仓库中提取自己的 Python 源代码。
 

@@ -1,4 +1,4 @@
-# Bun - JavaScript 和 TypeScript 通用
+# Bun（JavaScript / TypeScript 运行环境）
 
 ## 来自他们的 [site](https://bun.sh/)
 

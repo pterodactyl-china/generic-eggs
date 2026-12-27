@@ -1,4 +1,4 @@
-# JavaScript 语言通用
+# Node.js 语言环境
 
 该预设设计用于运行任何通用 JavaScript 应用程序，允许用户从 GitHub 仓库中提取自己的 JavaScript 源代码。
 

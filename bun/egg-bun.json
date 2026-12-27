@@ -72,7 +72,7 @@
         },
         {
             "name": "额外包包",
-            "description": "安装额外的包子包。\r\n使用空格分隔",
+            "description": "安装额外的Bun 软件包。\r\n使用空格分隔",
             "env_variable": "BUN_PACKAGES",
             "default_value": "",
             "user_viewable": true,

@@ -1,4 +1,4 @@
-# Deno - JavaScript 和 TypeScript 通用
+# Deno（JavaScript / TypeScript 运行环境）
 
 ## 来自他们的 [site](https://deno.land/)
 
