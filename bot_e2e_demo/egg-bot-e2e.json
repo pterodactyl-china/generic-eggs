@@ -1,0 +1,41 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "name": "Bot E2E Demo Server",
+    "author": "tester@example.com",
+    "description": "A temporary dedicated server used to verify the compliance bot",
+    "features": [],
+    "docker_images": {
+        "Java 21": "ghcr.io/pterodactyl/yolks:java_21"
+    },
+    "file_denylist": [],
+    "startup": "java -Xmx${MEMORY}M -jar server.jar",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": \"Done\"}",
+        "logs": "{}",
+        "stop": "stop"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\n# Server Files: /mnt/server\ncurl -sSL https://github.com/example/repo/releases/download/v1/server.jar -o /mnt/server/server.jar\n",
+            "container": "ghcr.io/pterodactyl/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Maximum Memory",
+            "description": "Maximum memory allocation in megabytes",
+            "env_variable": "MEMORY",
+            "default_value": "1024",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer",
+            "field_type": "text"
+        }
+    ]
+}
