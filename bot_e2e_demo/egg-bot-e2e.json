@@ -4,12 +4,13 @@
         "version": "PTDL_v2",
         "update_url": null
     },
-    "name": "Bot E2E Demo Server",
+    "name": "机器人端对端演示服务器",
+    "name_en": "Bot E2E Demo Server",
     "author": "tester@example.com",
-    "description": "A temporary dedicated server used to verify the compliance bot",
+    "description": "用于验证合规机器人的临时专用服务器",
     "features": [],
     "docker_images": {
-        "Java 21": "ghcr.io/pterodactyl/yolks:java_21"
+        "Java 21": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_21"
     },
     "file_denylist": [],
     "startup": "java -Xmx${MEMORY}M -jar server.jar",
@@ -21,15 +22,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!/bin/bash\n# Server Files: /mnt/server\ncurl -sSL https://github.com/example/repo/releases/download/v1/server.jar -o /mnt/server/server.jar\n",
-            "container": "ghcr.io/pterodactyl/installers:debian",
+            "script": "#!\/bin\/bash\n# --- pterodactyl-china GitHub mirror auto-select ---\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\n  GITHUB_MIRROR=\"\"\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\n      GITHUB_MIRROR=\"$_gm\"; break\n    fi\n  done\nfi\nif [ -n \"$GITHUB_MIRROR\" ]; then\n  _pc_curl=\"$(command -v curl)\"\n  _pc_wget=\"$(command -v wget)\"\n  _pc_git=\"$(command -v git)\"\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\nfi\n# --- end GitHub mirror auto-select ---\n# Server Files: \/mnt\/server\ncurl -sSL https:\/\/github.com\/example\/repo\/releases\/download\/v1\/server.jar -o \/mnt\/server\/server.jar\n",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Maximum Memory",
-            "description": "Maximum memory allocation in megabytes",
+            "name": "最大内存",
+            "description": "最大内存分配（以兆字节计）",
             "env_variable": "MEMORY",
             "default_value": "1024",
             "user_viewable": true,

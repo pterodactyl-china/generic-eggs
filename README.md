@@ -56,6 +56,7 @@ nodemon JavaScript 和 TypeScript 语言预设，用于在检测到目录文件�
 一种通用的Python语言预设
 
 ### [Rust](rust)
+### [机器人端对端演示服务器](./bot_e2e_demo)
 
 [rust](https://www.rust-lang.org/)
 一种通用的Rust语言预设
