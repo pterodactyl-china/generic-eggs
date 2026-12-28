@@ -94,6 +94,13 @@ jobs:
           node .tools/eggs-website/scripts/switch-docker-mirrors.mjs
           node .tools/eggs-website/scripts/inject-github-mirror.mjs
 
+      - name: Check untranslated new presets (report only)
+        if: steps.copy.outputs.added != '0'
+        env:
+          EGGS_DIR: ${{ github.workspace }}
+          ONLY_FILES: ${{ steps.copy.outputs.added_paths }}
+        run: node .tools/eggs-website/scripts/check-untranslated.mjs
+
       - name: Commit localizations, mark upstream merged and push
         run: |
           git config user.name "github-actions[bot]"
