@@ -1,0 +1,23 @@
+# Validate and auto-fix egg presets submitted via pull requests.
+# Rules and fixes live in pterodactyl-china/eggs-website (reusable workflow).
+name: Egg PR compliance bot
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: egg-pr-bot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compliance:
+    uses: pterodactyl-china/eggs-website/.github/workflows/egg-pr-bot.yml@main
+    secrets: inherit
