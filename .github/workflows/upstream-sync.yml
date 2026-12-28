@@ -37,6 +37,7 @@ jobs:
         id: copy
         run: |
           added=0
+          added_paths=""
           # -z emits raw NUL-separated paths so Chinese filenames are not quoted/escaped.
           while IFS= read -r -d '' path; do
             [ -n "$path" ] || continue
@@ -48,8 +49,14 @@ jobs:
             git checkout "upstream/main" -- "$path"
             added=$((added + 1))
             echo "added: $path"
+            added_paths="${added_paths}${added_paths:+$'\n'}$path"
           done < <(git diff --name-only -z --diff-filter=A HEAD upstream/main)
           echo "added=$added" >> "$GITHUB_OUTPUT"
+          {
+            echo "added_paths<<EOF_ADDED_PATHS"
+            printf '%s\n' "$added_paths"
+            echo "EOF_ADDED_PATHS"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Checkout eggs-website tooling
         if: steps.copy.outputs.added != '0'
@@ -80,6 +87,7 @@ jobs:
         env:
           EGGS_DIR: ${{ github.workspace }}
           EGGS_ROOT: ${{ github.workspace }}/.tools/catalogs
+          ONLY_FILES: ${{ steps.copy.outputs.added_paths }}
         run: |
           node .tools/eggs-website/scripts/localize-eggs.mjs
           node .tools/eggs-website/scripts/localize-readmes.mjs
