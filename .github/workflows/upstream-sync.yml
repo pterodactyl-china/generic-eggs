@@ -86,12 +86,18 @@ jobs:
           node .tools/eggs-website/scripts/switch-docker-mirrors.mjs
           node .tools/eggs-website/scripts/inject-github-mirror.mjs
 
-      - name: Commit and push
-        if: steps.copy.outputs.added != '0'
+      - name: Commit localizations, mark upstream merged and push
         run: |
-          if [ -z "$(git status --porcelain)" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: sync new presets from upstream"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore: sync new presets from upstream"
+          fi
+          # Only new files are copied, so our Chinese translations diverge from
+          # upstream commits. Record upstream/main as merged with -s ours so
+          # GitHub no longer reports the fork as behind, without touching files.
+          if ! git merge-base --is-ancestor upstream/main HEAD; then
+            git merge -s ours --no-ff upstream/main -m "chore: mark upstream main as merged"
+          fi
           git push origin HEAD:main
