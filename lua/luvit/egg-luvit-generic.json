@@ -11,7 +11,7 @@
     "description": "Luvit 通用预设，会克隆 Git 仓库（默认 master 分支），支持 discordia Lua 框架。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/luvit {{LUA_FILE}}",

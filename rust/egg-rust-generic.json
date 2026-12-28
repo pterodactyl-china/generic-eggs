@@ -11,10 +11,10 @@
     "description": "创建使用 Cargo 构建并运行 Rust 程序的容器。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_latest",
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_1.60": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_1.60",
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_1.56": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_1.56",
-        "ghcr.nju.edu.cn\/pterodactyl\/yolks:rust_1.31": "ghcr.nju.edu.cn\/pterodactyl\/yolks:rust_1.31"
+        "ghcr.io\/pterodactyl\/yolks:rust_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_latest",
+        "ghcr.io\/pterodactyl\/yolks:rust_1.60": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_1.60",
+        "ghcr.io\/pterodactyl\/yolks:rust_1.56": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:rust_1.56",
+        "ghcr.io\/pterodactyl\/yolks:rust_1.31": "ghcr.nju.edu.cn\/pterodactyl\/yolks:rust_1.31"
     },
     "file_denylist": [],
     "startup": "if [[ -d .git ]] && [[ {{AUTO_UPDATE}} == \"1\" ]]; then git pull; fi; cargo run --release",
