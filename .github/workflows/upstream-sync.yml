@@ -1,8 +1,9 @@
-# Pull newly added presets from upstream pterodactyl/generic-eggs, localize and
-# mirror them with the eggs-website scripts, then push with WEB_PAT so
-# websync.yml dispatches eggs-sync and the website redeploys.
-# Existing Chinese translations are never overwritten: only paths missing from
-# this fork are copied.
+# Merge upstream pterodactyl/generic-eggs history into this fork so every preset
+# keeps its own upstream commit log, while restoring all pre-existing localized
+# files so Chinese names, READMEs and domestic mirrors are never overwritten.
+# Only newly added upstream files are localized with the eggs-website scripts,
+# then pushed with WEB_PAT so websync.yml dispatches eggs-sync and the website
+# redeploys.
 name: Sync new presets from upstream
 
 on:
@@ -31,26 +32,40 @@ jobs:
         run: |
           echo '.tools/' >> .git/info/exclude
           git remote add upstream https://github.com/pterodactyl/${{ github.event.repository.name }}.git
-          git fetch upstream main --depth=1
+          # Full history is required so each new preset keeps its upstream commits.
+          git fetch upstream main
 
-      - name: Copy only new upstream files
-        id: copy
+      - name: Merge upstream history and restore localized files
+        id: merge
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "added=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          OUR_HEAD="$(git rev-parse HEAD)"
+          # -z emits raw NUL-separated paths so Chinese filenames are not quoted/escaped.
+          git diff --name-only -z --diff-filter=A "$OUR_HEAD" upstream/main > .git/added-paths.nul
+          # A real merge keeps upstream's per-file commit history in the graph.
+          # Conflicts are expected on localized files; restore every path that
+          # existed before the merge so our Chinese content stays byte-identical.
+          git merge --no-ff --no-commit upstream/main || true
+          git checkout "$OUR_HEAD" -- .
+          git add -A
+          git commit -m "chore: merge upstream main (keep localized files)"
           added=0
           added_paths=""
-          # -z emits raw NUL-separated paths so Chinese filenames are not quoted/escaped.
           while IFS= read -r -d '' path; do
             [ -n "$path" ] || continue
             case "$path" in
               .github/*|README.md|LICENSE*) continue ;;
             esac
-            [ -e "$path" ] && continue
-            mkdir -p "$(dirname "$path")"
-            git checkout "upstream/main" -- "$path"
+            [ -e "$path" ] || continue
             added=$((added + 1))
             echo "added: $path"
             added_paths="${added_paths}${added_paths:+$'\n'}$path"
-          done < <(git diff --name-only -z --diff-filter=A HEAD upstream/main)
+          done < .git/added-paths.nul
           echo "added=$added" >> "$GITHUB_OUTPUT"
           {
             echo "added_paths<<EOF_ADDED_PATHS"
@@ -59,7 +74,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Checkout eggs-website tooling
-        if: steps.copy.outputs.added != '0'
+        if: steps.merge.outputs.added != '0'
         uses: actions/checkout@v5
         with:
           repository: pterodactyl-china/eggs-website
@@ -67,7 +82,7 @@ jobs:
           token: ${{ secrets.WEB_PAT || github.token }}
 
       - name: Checkout yolks catalogs
-        if: steps.copy.outputs.added != '0'
+        if: steps.merge.outputs.added != '0'
         uses: actions/checkout@v5
         with:
           repository: pterodactyl-china/yolks
@@ -75,7 +90,7 @@ jobs:
           token: ${{ secrets.WEB_PAT || github.token }}
 
       - name: Checkout pterodactyl-yolks catalog
-        if: steps.copy.outputs.added != '0'
+        if: steps.merge.outputs.added != '0'
         uses: actions/checkout@v5
         with:
           repository: vlssu/pterodactyl-yolks
@@ -83,11 +98,11 @@ jobs:
           token: ${{ secrets.WEB_PAT || github.token }}
 
       - name: Localize and switch mirrors on new files
-        if: steps.copy.outputs.added != '0'
+        if: steps.merge.outputs.added != '0'
         env:
           EGGS_DIR: ${{ github.workspace }}
           EGGS_ROOT: ${{ github.workspace }}/.tools/catalogs
-          ONLY_FILES: ${{ steps.copy.outputs.added_paths }}
+          ONLY_FILES: ${{ steps.merge.outputs.added_paths }}
         run: |
           node .tools/eggs-website/scripts/localize-eggs.mjs
           node .tools/eggs-website/scripts/localize-readmes.mjs
@@ -95,24 +110,18 @@ jobs:
           node .tools/eggs-website/scripts/inject-github-mirror.mjs
 
       - name: Check untranslated new presets (report only)
-        if: steps.copy.outputs.added != '0'
+        if: steps.merge.outputs.added != '0'
         env:
           EGGS_DIR: ${{ github.workspace }}
-          ONLY_FILES: ${{ steps.copy.outputs.added_paths }}
+          ONLY_FILES: ${{ steps.merge.outputs.added_paths }}
         run: node .tools/eggs-website/scripts/check-untranslated.mjs
 
-      - name: Commit localizations, mark upstream merged and push
+      - name: Commit localizations and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
             git add -A
-            git commit -m "chore: sync new presets from upstream"
-          fi
-          # Only new files are copied, so our Chinese translations diverge from
-          # upstream commits. Record upstream/main as merged with -s ours so
-          # GitHub no longer reports the fork as behind, without touching files.
-          if ! git merge-base --is-ancestor upstream/main HEAD; then
-            git merge -s ours --no-ff upstream/main -m "chore: mark upstream main as merged"
+            git commit -m "chore: localize new presets from upstream"
           fi
           git push origin HEAD:main
