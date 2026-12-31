@@ -106,7 +106,7 @@
         },
         {
             "name": "项目位置",
-            "description": ".csproj 文件所在的位置。不是.sln档案！",
+            "description": ".csproj 文件所在的位置。不是 .sln 解决方案文件！",
             "env_variable": "PROJECT_DIR",
             "default_value": "\/home\/container",
             "user_viewable": true,
